@@ -2,14 +2,16 @@
 
 ![Picture3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/picture3D.png)
 
-The second actual implementation of Object3D, this is used to render p5.Image objects in 3D.
+The second actual implementation of Object3D, this is used to render `p5.Image` objects in 3D.
 
-It works by drawing the specified image on a graphic and passing that up, but since images can have differing heights and widths, resolution works a bit differently. Instead of being the size of the canvas created like in Letter3D, it instead works like a scaling factor. If the image is 600x300, and the resolution is 0.3, it will create a canvas 200x100. This is done to reduce the time it takes to create the Picture3D object, but if resolution is set to 1, no detail will be lost.
+It works by drawing the specified image on a graphic and passing that up, but since images can have differing heights and widths, resolution works a bit differently. Instead of being the size of the canvas created like in Letter3D, it instead works like a scaling factor. 
 
-In order for the whole image to be drawn, the image should be loaded in the "preload()" function.
+If the image is 600x300, and the resolution is 0.3, it will create a canvas 200x100 and scale the image accordingly. This is done to reduce the time it takes to create the Picture3D object, but if resolution is set to 1, no detail will be lost.
+
+In order for the whole image to be drawn, the image should be loaded in the `preload()` function.
 
 ## Usage
-An instance should be created in "setup()" after the canvas has been created like this:
+An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
 pictureObject = Picture3D(
   picture,      // The p5.Image object created from "loadImage()"
@@ -20,7 +22,7 @@ pictureObject = Picture3D(
 )
 ```
 
-To render it you then call it in "draw()" like this:
+To render it you then call it in `draw()` like this:
 ```javascript
 pictureObject.show()
 ```
