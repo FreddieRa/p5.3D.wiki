@@ -2,16 +2,16 @@
 
 ![Letter3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/letter3D.png)
 
-The first of the available implementations is Letter3D. It does exactly what it says and renders given characters in 3D. It can take anything that can be passed into the P2D "text()" function (e.g. a, ☺, 千, 漢, and so on).
+The first of the available implementations is Letter3D. It does exactly what it says and renders given characters in 3D. It can take anything that can be passed into the P2D `text()` function (e.g. a, ☺, 千, 漢, and so on).
 
-Each implementation is defined by its "this.create()". This is where the p5.graphic to be parsed and rendered is created. In the case of Letter3D, this involves creating a graphic and drawing the letter with "text()" after it has been centred. 
+Each implementation is defined by its `this.create()`. This is where the p5.graphic to be parsed and rendered is created. In the case of Letter3D, this involves creating a graphic and drawing the letter with `text()` after it has been centred. 
 
-It also overwrites Object3D's "modX()" function to draw it on its left-most edge instead of it's actual centre. This is done to allow proper kerning in Word3D. Because of this, if you want to draw a single character I would actually recommend using Word3D instead.
+It also overwrites Object3D's `modX()` function to draw it on its left-most edge instead of it's actual centre. This is done to allow proper kerning in Word3D. Because of this, if you want to draw a single character I would actually recommend using Word3D instead.
 
 (I am about to begin experimenting with Word3D to see if I can consolidate Word3D and Letter3D, so it is possible Letter3D may be deprecated in the future, but its functionality will always be available through Word3D).
 
 ## Usage
-An instance should be created in "setup()" after the canvas has been created like this:
+An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
 letterObject = Letter3D(
   letter,          // The actual character that you want to draw (anything that can be passed into "text()")
@@ -24,7 +24,7 @@ letterObject = Letter3D(
 )
 ```
 
-To render it you then call it in "draw()" like this:
+To render it you then call it in `draw()` like this:
 ```javascript
 letterObject.show()
 ```
