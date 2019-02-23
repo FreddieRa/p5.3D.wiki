@@ -4,7 +4,7 @@
 
 This is the last current implementation of Object3D, and by far the most general
 
-This you directly pass an existing p5.graphic object in. This means if you are currently creating a p5.graphic object to render a 2D canvas as a texture in WebGL (a common workaround to take advantage of functions like "text()"), you can keep the code that creates the canvas and then pass it into a Canvas3D object to render it in 3D instead. 
+This you directly pass an existing `p5.graphic` object in. This means if you are currently creating a `p5.graphic` object to render a 2D canvas as a texture in WebGL (a common workaround to take advantage of functions like `text()`), you can keep the code that creates the canvas and then pass it into a Canvas3D object to render it in 3D instead. 
 
 This also means you can create shapes and patterns in 3D and then turn them into 3D.
 
