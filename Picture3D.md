@@ -2,9 +2,9 @@
 
 ![Picture3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/picture3D.png)
 
-The second actual implementation of Object3D, this is used to render `p5.Image` objects in 3D.
+The second actual implementation of `Object3D`, this is used to render `p5.Image` objects in 3D.
 
-It works by drawing the specified image on a graphic and passing that up, but since images can have differing heights and widths, resolution works a bit differently. Instead of being the size of the canvas created like in Letter3D, it instead works like a scaling factor. 
+It works by drawing the specified image on a graphic and passing that up, but since images can have differing heights and widths, resolution works a bit differently. Instead of being the size of the canvas created like in `Letter3D`, it instead works like a scaling factor. 
 
 If the image is 600x300, and the resolution is 0.3, it will create a canvas 200x100 and scale the image accordingly. This is done to reduce the time it takes to create the Picture3D object, but if resolution is set to 1, no detail will be lost.
 
