@@ -19,6 +19,10 @@ It then uses the "getRects()" function to find the smallest number of rectangles
 
 ## Base Class
 
- - Object3D
+ - [Object3D](https://github.com/FreddieRa/p5.3D/wiki/Object3D)
+
+## Additional Functions
+
+ - [getRects()](https://github.com/FreddieRa/p5.3D/wiki/getRects)
 
 Feel free to post an issue for requested features, bugs, or help creating your own implementations.
