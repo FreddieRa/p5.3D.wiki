@@ -10,7 +10,7 @@ Example: https://www.openprocessing.org/sketch/669863
 (Note: This does not use the actual code specified below since this was written early in development, but the result is the same so can demonstrate the end product)
 
 ## Usage
-An instance should be created in "setup()" after the canvas has been created like this:
+An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
 wordObject = word3D(
   string,       // The actual character that you want to draw (anything that can be passed into "text()")
@@ -23,7 +23,7 @@ wordObject = word3D(
 )
 ```
 
-To render it you then call it in "draw()" like this:
+To render it you then call it in `draw()` like this:
 ```javascript
 wordObject.show()
 ```
