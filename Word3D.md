@@ -2,9 +2,9 @@
 
 ![Word3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/word3D.png)
 
-This is not inherited from Object3D like the others. This instead works as a wrapper and organiser for a number of Letter3D objects*. The Word3D object provides proper kerning and spacing for letters, and Letter3D is designed to be used in Word3D, so I recommend using Word3D even for single characters.
+This is not inherited from `Object3D` like the others. This instead works as a wrapper and organiser for a number of Letter3D objects*. The `Word3D` object provides proper kerning and spacing for letters, and `Letter3D` is designed to be used in `Word3D`, so I recommend using `Word3D` even for single characters.
 
-`*` I am about to begin experimenting with Word3D to see if I can consolidate Word3D and Letter3D, so it is possible Letter3D may be deprecated in the future, but its functionality will always be available through Word3D.
+`*` I am about to begin experimenting with `Word3D` to see if I can consolidate `Word3D` and `Letter3D`, so it is possible `Letter3D` may be deprecated in the future, but its functionality will always be available through `Word3D`.
 
 Example: https://www.openprocessing.org/sketch/669863
 (Note: This does not use the actual code specified below since this was written early in development, but the result is the same so can demonstrate the end product)
