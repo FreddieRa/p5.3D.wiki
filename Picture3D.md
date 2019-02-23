@@ -1,0 +1,56 @@
+# Picture3D
+
+![Picture3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/picture3D.png)
+
+The second actual implementation of Object3D, this is used to render p5.Image objects in 3D.
+
+It works by drawing the specified image on a graphic and passing that up, but since images can have differing heights and widths, resolution works a bit differently. Instead of being the size of the canvas created like in Letter3D, it instead works like a scaling factor. If the image is 600x300, and the resolution is 0.3, it will create a canvas 200x100. This is done to reduce the time it takes to create the Picture3D object, but if resolution is set to 1, no detail will be lost.
+
+In order for the whole image to be drawn, the image should be loaded in the "preload()" function.
+
+## Usage
+An instance should be created in "setup()" after the canvas has been created like this:
+```javascript
+pictureObject = Picture3D(
+  picture,      // The p5.Image object created from "loadImage()"
+  depth,        // How thick the 3D rendered image is (i.e. how many cube pixels of size "size" it is on z-axis)  
+  size,         // The size of a unit "box()" making up part of the image  
+  resolution,   // A scaling factor (0.1 scales the image by 0.1 to reduce detail, 1 is the full scale, 0.4 is a good default) 
+  bevelled,     // [OPTIONAL, default = true] Gives the bevelled, embossed 3D look (as seen in screenshot)  
+)
+```
+
+To render it you then call it in "draw()" like this:
+```javascript
+pictureObject.show()
+```
+
+## Code
+
+```javascript
+
+p5.prototype.Picture3D = function(picture, depth, size, resolution, bevelled = false) {
+    this.picture = picture; // Letter
+
+    this.create = function() {
+        // Create the 2D graphic
+        var graphic = createGraphics(this.resX, this.resY);
+
+        // Draw the given picture in the corner
+        graphic.background(255, 255, 255, 255);
+        graphic.image(this.picture, -1, -1, this.resX, this.resY);
+
+        return graphic;
+    }
+
+    p5.prototype.Object3D.call(this, depth, size, resolution, bevelled);
+
+    // Redefine the resolution as a scaling of the width and height
+    this.resX = this.picture.width*resolution;
+    this.resY = this.picture.height*resolution;
+
+    // Create the array using its own "create()" and Object3D's "toArray()"
+    this.array = this.toArray(this.create(), 1);
+    this.rects = p5.prototype.getRects(this.array, this.bevelled);
+};
+```
