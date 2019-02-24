@@ -12,7 +12,7 @@ Example: https://www.openprocessing.org/sketch/669863
 ## Usage
 An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
-wordObject = word3D(
+wordObject = Word3D(
   string,       // The actual character that you want to draw (anything that can be passed into "text()")
   depth,        // How thick the 3D rendered letter is (i.e. how many cube pixels of size "size" it is on z-axis)  
   size,         // The size of a unit "box()" making up part of the letter  
