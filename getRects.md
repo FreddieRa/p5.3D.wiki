@@ -6,7 +6,7 @@ This function is a very slight adaptation of the excellent code provided by "[jo
 
 It is designed to find the coordinates of the minimal number of rectangles required to cover a 2D array of 1s. It is a greedy algorithm however, so is not guaranteed to find the minimum, but does more than well enough for these purposes.
 
-(If you want to see the rectangles it creates, add a modifier of `0.8` to the sizes of the dimensions of the box drawn in the `show()` function of `Object3D`)
+(If you want to see the rectangles it creates, simply use `noFill(); stroke(0)`)
 
 ## Code
 
