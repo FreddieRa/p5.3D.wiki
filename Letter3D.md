@@ -13,7 +13,7 @@ It also overwrites `Object3D`'s `modX()` function to draw it on its left-most ed
 ## Usage
 An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
-letterObject = Letter3D(
+letterObject = new Letter3D(
   letter,          // The actual character that you want to draw (anything that can be passed into "text()")
   depth,           // How thick the 3D rendered letter is (i.e. how many cube pixels of size "size" it is on z-axis)  
   size,            // The size of a unit "box()" making up part of the letter  
