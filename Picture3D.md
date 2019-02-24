@@ -13,7 +13,7 @@ In order for the whole image to be drawn, the image should be loaded in the `pre
 ## Usage
 An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
-pictureObject = Picture3D(
+pictureObject = new Picture3D(
   picture,      // The p5.Image object created from "loadImage()"
   depth,        // How thick the 3D rendered image is (i.e. how many cube pixels of size "size" it is on z-axis)  
   size,         // The size of a unit "box()" making up part of the image  
