@@ -15,7 +15,7 @@ Example: [https://www.openprocessing.org/sketch/673354](https://www.openprocessi
 ## Usage
 An instance should be created in "setup()" after the canvas has been created like this:
 ```javascript
-canvasObject = Canvas3D(
+canvasObject = new Canvas3D(
   canvas,      // The p5.Graphics object
   depth,        // How thick the 3D rendered image is (i.e. how many cube pixels of size "size" it is on z-axis)  
   size,         // The size of a unit "box()" making up part of the image  
