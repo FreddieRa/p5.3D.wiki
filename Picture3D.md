@@ -1,6 +1,6 @@
 # Picture3D
 
-![Picture3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/picture3D.png)
+![Picture3D](https://user-images.githubusercontent.com/14854492/53637512-3efc0c80-3c1b-11e9-9228-9f5110cb43a1.png)
 
 The second actual implementation of `Object3D`, this is used to render `p5.Image` objects in 3D.
 
