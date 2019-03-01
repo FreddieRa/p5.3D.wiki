@@ -1,6 +1,6 @@
 # Canvas3D
 
-![Canvas3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/canvas3D.png)
+![Canvas3D](https://user-images.githubusercontent.com/14854492/53637510-3efc0c80-3c1b-11e9-86fc-5b05c2a5f54e.png)
 
 This is the last current implementation of Object3D, and by far the most general
 
