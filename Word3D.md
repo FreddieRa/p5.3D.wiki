@@ -2,9 +2,7 @@
 
 ![Word3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/word3D.png)
 
-This is not inherited from `Object3D` like the others. This instead works as a wrapper and organiser for a number of Letter3D objects*. The `Word3D` object provides proper kerning and spacing for letters, and `Letter3D` is designed to be used in `Word3D`, so I recommend using `Word3D` even for single characters.
-
-`*` I am about to begin experimenting with `Word3D` to see if I can consolidate `Word3D` and `Letter3D`, so it is possible `Letter3D` may be deprecated in the future, but its functionality will always be available through `Word3D`.
+`Word3D` is the text-implementation of `Object3D`. It can render anything that can be drawn using `text()` normally, and automatically provides kerning to make it easier to read. It can use any style and font that is included by default in the 2D rendering engine.
 
 Example: https://www.openprocessing.org/sketch/669863
 (Note: This does not use the actual code specified below since this was written early in development, but the result is the same so can demonstrate the end product)
@@ -31,45 +29,34 @@ wordObject.show()
 ## Code
 
 ```javascript
-p5.prototype.Word3D = function(string, depth, size, resolution, bevelled = true, font = "Georgia", style = BOLD) {
-    this.string = string;
-    this.depth = depth;
-    this.size = size;
-    this.res = resolution;
-    this.bevelled = bevelled;
-    this.font = font;
-    this.style = style;
-    this.width = 0;
+p5.prototype.Word3D = function(string, depth, size, resolution, bevelled = true, font = "Times New Roman", style = BOLD) {
+	// Adds spaces for kerning
+	this.string = string.split("").join(String.fromCharCode(8202));
+	this.stringLength = string.length;
+	this.font = font;
+	this.style = style;
+	this.threshold = 160; // Magic number, works well for text
 
-    this.create = function() {
-        var array = [];
-        this.width = 0;
-        for (var i = 0; i < string.length; i++) {
-            var temp = new p5.prototype.Letter3D(
-                string[i], this.depth, this.size, this.res, this.bevelled, this.font, this.style
-            );
-            this.width += temp.width;
-            array.push(temp);
-        }
-        return array;
-    }
+	this.create = function() {
+		// Create the 2D graphic
+		var graphic = createGraphics(this.resX*this.stringLength, this.resY);
+		// Draw the given string in the centre
+		graphic.textAlign(CENTER, CENTER);
+		graphic.textSize(this.resX * 6 / 5);
+		graphic.textFont(font);
+		graphic.textStyle(style);
+		graphic.background(255);
+		graphic.text(this.string, graphic.width / 2, graphic.height / 2);
 
-    this.letters = this.create();
+		return graphic;
+	}
 
-    this.setText = function(string) {
-        this.string = string;
-        this.create();
-    }
+	p5.prototype.Object3D.call(this, depth, size, resolution, bevelled, this.threshold);
+	this.array = this.toArray(this.create());
+	this.rects = p5.prototype.getRects(this.array, this.bevelled);
 
-    this.show = function() {
-        push();
-        translate(-this.width * this.size * 0.5, 0, 0); // Centre the word
-        for (var letter of this.letters) {
-            letter.show();
-            // Kerning to make sure that each letter is close to one another
-            translate((letter.width) * this.size, 0, 0);
-        }
-        pop();
-    }
-}
+	this.modX = function() {
+		return (this.resX*this.stringLength / 2)
+	}
+};
 ```
