@@ -1,6 +1,6 @@
 # Word3D
 
-![Word3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/word3D.png)
+![Word3D](https://user-images.githubusercontent.com/14854492/53637513-3efc0c80-3c1b-11e9-98a1-1464d906389e.png)
 
 The first of the available implementations is `Word3D`. It does exactly what it says and renders given characters in 3D. It can take anything that can be passed into the P2D `text()` function (e.g. a, ☺, 千, 漢, and so on).
 
