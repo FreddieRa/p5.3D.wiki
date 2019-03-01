@@ -2,7 +2,7 @@
 
 This is a library for use with the WebGL renderer in p5.js.
 
-![P5.3D](https://openprocessing-usercontent.s3.amazonaws.com/files/user113782/visual669863/hb22e8c75db748b34dda77dbf19996615/P53DImage.png)
+![P5.3D](https://user-images.githubusercontent.com/14854492/53637511-3efc0c80-3c1b-11e9-946c-7be4a2863d75.png)
 
 ## How It Works
 
