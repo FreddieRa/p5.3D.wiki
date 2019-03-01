@@ -14,7 +14,6 @@ Note: I recommend the built in `normalMaterial()` for displaying these, but all 
 
 ## Functions
 
- - [Letter3D](https://github.com/FreddieRa/p5.3D/wiki/Letter3D)
  - [Word3D](https://github.com/FreddieRa/p5.3D/wiki/Word3D)
  - [Picture3D](https://github.com/FreddieRa/p5.3D/wiki/Picture3D)
  - [Canvas3D](https://github.com/FreddieRa/p5.3D/wiki/Canvas3D)
