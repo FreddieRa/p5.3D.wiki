@@ -2,7 +2,11 @@
 
 ![Word3D](https://github.com/FreddieRa/p5.3D/blob/master/assets/word3D.png)
 
-`Word3D` is the text-implementation of `Object3D`. It can render anything that can be drawn using `text()` normally, and automatically provides kerning to make it easier to read. It can use any style and font that is included by default in the 2D rendering engine.
+The first of the available implementations is `Word3D`. It does exactly what it says and renders given characters in 3D. It can take anything that can be passed into the P2D `text()` function (e.g. a, ☺, 千, 漢, and so on).
+
+Each implementation is defined by its `this.create()`. This is where the `p5.graphic` to be parsed and rendered is created. In the case of `Word3D`, this involves creating a graphic and drawing the string with `text()` after it has been centred.
+
+It also overwrites `Object3D`'s `modX()` function to draw it centrally since it changes its size based on the length of the string.
 
 Example: https://www.openprocessing.org/sketch/669863
 (Note: This does not use the actual code specified below since this was written early in development, but the result is the same so can demonstrate the end product)
