@@ -7,7 +7,7 @@ The code is commented and explains how it works, but it creates a series of rect
 #  Code 
 
 ```javascript
-p5.prototype.Object3D = function(depth, size, resolution, bevelled, threshold) {
+p5.prototype.Object3D = function(p, depth, size, resolution, bevelled, threshold) {
     this.depth = depth; // Depth in the z axis
     this.size = size; // Size that each "pixel" (cube) is
     this.resX = resolution; // Size of graphic on which it's rendered (x-axis)
@@ -58,22 +58,22 @@ p5.prototype.Object3D = function(depth, size, resolution, bevelled, threshold) {
     // this.rects doesn't exist in the base implementation, it's created by
     // the child class (this means that something cannot be a pure Object3D)
     this.show = function() {
-        push();
+        p.push();
         for (var Rect of this.rects) {
             var w = Rect.x2 - Rect.x1 + 1;
             var h = Rect.y2 - Rect.y1 + 1;
             var xPos = Rect.x1 + w / 2 - this.modX(Rect);
             var yPos = Rect.y1 + h / 2 - this.modY(Rect);
-	    var zPos = - this.modZ(Rect);
+	        var zPos = - this.modZ(Rect);
 
-            push();
-
-            translate(xPos * this.size, yPos * this.size, zPos * this.size);
+            p.push();
+            p.normalMaterial();
+            p.translate(xPos * this.size, yPos * this.size, zPos * this.size);
             // Rect.b here is either 1 or 1.5, depending on whether bevelled is true
-            box(w * this.size, h * this.size, this.depth * this.size * Rect.b);
-            pop();
+            p.box(w * this.size, h * this.size, this.depth * this.size * Rect.b);
+            p.pop();
         }
-        pop();
+        p.pop();
     }
 };
 ```
