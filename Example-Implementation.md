@@ -4,14 +4,8 @@ This shows a possible way of extending `Object3D`, in this case to draw a circle
 
 # Code 
 ```javascript
-p5.prototype.Example3D = function(radius,
-                                  depth,
-                                  size,
-                                  resolution,
-                                  otherParameters,
-                                  bevelled = false,
-                                  optionalParameters = false
-                                  ){
+// Remember to work in Instance Mode, the base class needs to take a parameter "p", which is used for P5 calls
+p5.prototype.Example3D = function(p, radius, depth, size, resolution, otherParameters, bevelled, optionalParameters){
     // Instantiate variables
     this.radius = radius;
     this.otherParameters = otherParameters;
@@ -21,7 +15,8 @@ p5.prototype.Example3D = function(radius,
     this.create = function() {
         // For example, this will just create a circle of size "radius"
         // this.resX and this.resY will exist after our call to Object3D
-        var graphic = createGraphics(this.resX, this.resY);
+        // Without "p", it will break in Instance Mode
+        var graphic = p.createGraphics(this.resX, this.resY);
         graphic.background(255);
         graphic.fill(0);
         graphic.ellipse(graphic.width/2, graphic.height/2, this.radius);
@@ -29,8 +24,8 @@ p5.prototype.Example3D = function(radius,
     }
 
     // It then needs to call p5.prototype.Object3D to get the rest of its 
-    // attributes and methods
-    p5.prototype.Object3D.call(this, depth, size, resolution, bevelled);
+    // attributes and methods, remember this needs to have "p" passed in
+    p5.prototype.Object3D.call(this, p, depth, size, resolution, bevelled);
 
     // Redefine the resolution as a scaling factor if you're dealing
     // a canvas that has a different width and height
