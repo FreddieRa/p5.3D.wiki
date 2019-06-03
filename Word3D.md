@@ -14,7 +14,7 @@ Example: https://www.openprocessing.org/sketch/669863
 ## Usage
 An instance should be created in `setup()` after the canvas has been created like this:
 ```javascript
-wordObject = new Word3D(
+wordObject = createWord3D(
   string,       // The actual character that you want to draw (anything that can be passed into "text()")
   depth,        // How thick the 3D rendered letter is (i.e. how many cube pixels of size "size" it is on z-axis)  
   size,         // The size of a unit "box()" making up part of the letter  
@@ -33,7 +33,7 @@ wordObject.show()
 ## Code
 
 ```javascript
-p5.prototype.Word3D = function(string, depth, size, resolution, bevelled = true, font = "Times New Roman", style = BOLD) {
+p5.prototype.Word3D = function(p, string, depth, size , resolution, bevelled, font, style) {
 	// Adds spaces for kerning
 	this.string = string.split("").join(String.fromCharCode(8202));
 	this.stringLength = string.length;
@@ -43,10 +43,10 @@ p5.prototype.Word3D = function(string, depth, size, resolution, bevelled = true,
 
 	this.create = function() {
 		// Create the 2D graphic
-		var graphic = createGraphics(this.resX*this.stringLength, this.resY);
+		var graphic = p.createGraphics(this.resX*this.stringLength, this.resY);
 		// Draw the given string in the centre
-		graphic.textAlign(CENTER, CENTER);
-		graphic.textSize(this.resX * 6 / 5);
+		graphic.textAlign("center", "center");
+		graphic.textSize(this.resX);
 		graphic.textFont(font);
 		graphic.textStyle(style);
 		graphic.background(255);
@@ -55,12 +55,16 @@ p5.prototype.Word3D = function(string, depth, size, resolution, bevelled = true,
 		return graphic;
 	}
 
-	p5.prototype.Object3D.call(this, depth, size, resolution, bevelled, this.threshold);
+	p5.prototype.Object3D.call(this, p, depth, size, resolution, bevelled, this.threshold);
 	this.array = this.toArray(this.create());
 	this.rects = p5.prototype.getRects(this.array, this.bevelled);
 
 	this.modX = function() {
 		return (this.resX*this.stringLength / 2)
 	}
+};
+
+p5.prototype.createWord3D = function(string, depth = 6, size = 10, resolution = 50, bevelled = true, font = "Times New Roman", style = "bold") {
+    return new p5.prototype.Word3D(p = this, string, depth, size, resolution, bevelled, font, style);
 };
 ```
