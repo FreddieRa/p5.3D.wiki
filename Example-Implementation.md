@@ -5,6 +5,7 @@ This shows a possible way of extending `Object3D`, in this case to draw a circle
 # Code 
 ```javascript
 // Remember to work in Instance Mode, the base class needs to take a parameter "p", which is used for P5 calls
+
 p5.prototype.Example3D = function(p, radius, depth, size, resolution, otherParameters, bevelled, optionalParameters){
     // Instantiate variables
     this.radius = radius;
@@ -37,5 +38,10 @@ p5.prototype.Example3D = function(p, radius, depth, size, resolution, otherParam
     this.array = this.toArray(this.create());
     // Create the array of rectangles using the "getRects()" function
     this.rects = p5.prototype.getRects(this.array, this.bevelled);
+}
+
+// You then need to have a function that calls that base class and passes in the sketch "p" which is in "this"
+p5.prototype.createExample3D = function(radius, depth, size, resolution, otherParameters, bevelled, optionalParameters) {
+    return new p5.prototype.Example3D(p = this, radius, depth, size, resolution, otherParameters, bevelled, optionalParameters);
 }
 ```
